@@ -7,8 +7,8 @@ func apply(_source: Combatant, _target: Combatant) -> void:
 func get_description() -> String:
 	return ""
 
-static func describe(effects: Array[Effect]) -> String:
+static func describe(effects: Array[Effect], separator := "\n") -> String:
 	var lines := PackedStringArray()
 	for effect in effects:
 		lines.append(effect.get_description())
-	return "\n".join(lines)
+	return separator.join(lines)

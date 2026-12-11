@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://civiufn2cfjqa"]
+
+[ext_resource type="Script" uid="uid://62nmd5k3uvno" path="res://cards/effect.gd" id="1_b3gs0"]
+[ext_resource type="Script" uid="uid://c0vj8k7g6loq" path="res://cards/status_effect.gd" id="2_k57w0"]
+[ext_resource type="Script" uid="uid://dgceobyq3vhy" path="res://cards/card_data.gd" id="2_o2ri1"]
+
+[sub_resource type="Resource" id="Resource_k57w0"]
+script = ExtResource("2_k57w0")
+status = 0
+stacks = 2
+on_self = true
+metadata/_custom_type_script = "uid://c0vj8k7g6loq"
+
+[resource]
+script = ExtResource("2_o2ri1")
+card_name = "Fury"
+type = 2
+effects = Array[ExtResource("1_b3gs0")]([SubResource("Resource_k57w0")])
+metadata/_custom_type_script = "uid://dgceobyq3vhy"

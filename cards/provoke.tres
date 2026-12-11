@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://qmvm3oh5uoti"]
+
+[ext_resource type="Script" uid="uid://62nmd5k3uvno" path="res://cards/effect.gd" id="1_hd65a"]
+[ext_resource type="Script" uid="uid://c0vj8k7g6loq" path="res://cards/status_effect.gd" id="2_8ggdt"]
+[ext_resource type="Script" uid="uid://dgceobyq3vhy" path="res://cards/card_data.gd" id="2_uq211"]
+
+[sub_resource type="Resource" id="Resource_efekr"]
+script = ExtResource("2_8ggdt")
+stacks = 2
+metadata/_custom_type_script = "uid://c0vj8k7g6loq"
+
+[resource]
+script = ExtResource("2_uq211")
+card_name = "Provoke"
+type = 2
+effects = Array[ExtResource("1_hd65a")]([SubResource("Resource_efekr")])
+metadata/_custom_type_script = "uid://dgceobyq3vhy"

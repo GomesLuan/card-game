@@ -26,12 +26,12 @@ func _on_end_turn_pressed() -> void:
 	refresh()
 
 func refresh() -> void:
-	enemy_label.text = "%s  |  HP: %d  |  Bloqueio: %d\nIntenção: %s" % [
+	enemy_label.text = "%s  |  HP: %d  |  Bloqueio: %d\n%s\nIntenção: %s" % [
 		combat.enemy_data.enemy_name, combat.enemy.hp, combat.enemy.block,
-		combat.current_intent.get_description()]
-	player_label.text = "HP: %d   Bloqueio: %d   Stamina: %d/%d   Fadiga: %d" % [
+		combat.enemy.get_status_text(), combat.current_intent.get_description()]
+	player_label.text = "HP: %d   Bloqueio: %d   Stamina: %d/%d   Fadiga: %d\n%s" % [
 		combat.player.hp, combat.player.block, combat.stamina,
-		CombatManager.MAX_STAMINA, combat.deck.fatigue]
+		CombatManager.MAX_STAMINA, combat.deck.fatigue, combat.player.get_status_text()]
 
 	var my_turn := combat.state == CombatManager.State.PLAYER_TURN
 	end_turn_button.disabled = not my_turn

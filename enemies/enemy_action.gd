@@ -5,4 +5,4 @@ extends Resource
 @export var effects: Array[Effect] = []
 
 func get_description() -> String:
-	return Effect.describe(effects)
+	return Effect.describe(effects, " + ")

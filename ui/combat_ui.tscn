@@ -6,6 +6,8 @@
 [ext_resource type="Resource" uid="uid://dlxpwv1kmjd3d" path="res://cards/defense.tres" id="4_l2vlf"]
 [ext_resource type="Resource" uid="uid://c3fj2na7fd45q" path="res://cards/heavy_blow.tres" id="5_lj3ej"]
 [ext_resource type="Resource" uid="uid://gvm7b6exf2lj" path="res://enemies/slime.tres" id="6_eg30i"]
+[ext_resource type="Resource" uid="uid://civiufn2cfjqa" path="res://cards/fury.tres" id="6_l2vlf"]
+[ext_resource type="Resource" uid="uid://qmvm3oh5uoti" path="res://cards/provoke.tres" id="7_lj3ej"]
 
 [node name="CombatUI" type="Control" unique_id=519264004]
 layout_mode = 3
@@ -15,7 +17,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_6baq8")
-starting_deck = Array[ExtResource("2_eg30i")]([ExtResource("3_sf58t"), ExtResource("3_sf58t"), ExtResource("3_sf58t"), ExtResource("3_sf58t"), ExtResource("3_sf58t"), ExtResource("4_l2vlf"), ExtResource("4_l2vlf"), ExtResource("4_l2vlf"), ExtResource("4_l2vlf"), ExtResource("5_lj3ej")])
+starting_deck = Array[ExtResource("2_eg30i")]([ExtResource("3_sf58t"), ExtResource("3_sf58t"), ExtResource("3_sf58t"), ExtResource("3_sf58t"), ExtResource("3_sf58t"), ExtResource("4_l2vlf"), ExtResource("4_l2vlf"), ExtResource("4_l2vlf"), ExtResource("4_l2vlf"), ExtResource("5_lj3ej"), ExtResource("6_l2vlf"), ExtResource("7_lj3ej")])
 enemy = ExtResource("6_eg30i")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=103817207]

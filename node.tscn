@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://dgwovykf8ka5j"]
+
+[ext_resource type="Script" uid="uid://dgceobyq3vhy" path="res://cards/card_data.gd" id="2_tda05"]
+[ext_resource type="Resource" uid="uid://dfk0sonxos2up" path="res://cards/attack.tres" id="3_qn3nj"]
+[ext_resource type="Resource" uid="uid://dlxpwv1kmjd3d" path="res://cards/defense.tres" id="4_l6pdb"]
+[ext_resource type="Resource" uid="uid://c3fj2na7fd45q" path="res://cards/heavy_blow.tres" id="5_bss38"]
+
+[sub_resource type="GDScript" id="GDScript_e2u21"]
+script/source = "extends Node
+
+@export var test_cards: Array[CardData]
+
+var combat := CombatManager.new()
+
+func _ready() -> void:
+	add_child(combat)
+	combat.state_changed.connect(func(s): print(\"Estado: \", CombatManager.State.keys()[s]))
+	combat.deck.reshuffled.connect(func(f): print(\">>> FADIGA \", f))
+	combat.start(test_cards)
+
+	var turn := 0
+	while combat.state == CombatManager.State.PLAYER_TURN and turn < 50:
+		turn += 1
+		print(\"--- Turno %d | HP: %d | Inimigo: %d\" % [turn, combat.player_hp, combat.enemy_hp])
+		print(\"Mão: \", combat.deck.hand.map(func(c): return c.card_name))
+		for card in combat.deck.hand.duplicate():
+			if combat.play_card(card):
+				print(\"  jogou \", card.card_name, \" (stamina restante: \", combat.stamina, \")\")
+		if combat.state != CombatManager.State.PLAYER_TURN:
+			break
+		combat.end_turn()
+
+	print(\"RESULTADO: \", CombatManager.State.keys()[combat.state])
+"
+
+[node name="Test" type="Node" unique_id=1048583263]
+script = SubResource("GDScript_e2u21")
+test_cards = Array[ExtResource("2_tda05")]([ExtResource("3_qn3nj"), ExtResource("3_qn3nj"), ExtResource("3_qn3nj"), ExtResource("3_qn3nj"), ExtResource("3_qn3nj"), ExtResource("4_l6pdb"), ExtResource("4_l6pdb"), ExtResource("4_l6pdb"), ExtResource("4_l6pdb"), ExtResource("4_l6pdb"), ExtResource("5_bss38")])

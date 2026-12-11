@@ -55,13 +55,17 @@ func end_turn() -> void:
 	_enemy_turn()
 
 func _enemy_turn() -> void:
+	player.clear_fresh()
+	enemy.clear_fresh()
 	enemy.block = 0
 	for effect in current_intent.effects:
 		effect.apply(enemy, player)
 	if player.is_dead():
 		_set_state(State.LOST)
-	else:
-		_start_player_turn()
+		return
+	player.tick_statuses()
+	enemy.tick_statuses()
+	_start_player_turn()
 
 func _pick_next_intent() -> void:
 	current_intent = enemy_data.pattern[_intent_index]
