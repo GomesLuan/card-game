@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="WorldMap" format=3 uid="uid://08tof6nisr25"]
+
+[ext_resource type="Script" uid="uid://dh8loacda5br2" path="res://world/room_entry.gd" id="1_xejpf"]
+[ext_resource type="PackedScene" uid="uid://d0ql1mo5l7djg" path="res://rooms/room_01.tscn" id="2_gnmop"]
+[ext_resource type="Script" uid="uid://bfciary4cnlrk" path="res://world/world_map.gd" id="2_otsrr"]
+[ext_resource type="PackedScene" uid="uid://itqq8j3weya3" path="res://rooms/room_02.tscn" id="3_8agqq"]
+
+[sub_resource type="Resource" id="Resource_gnmop"]
+script = ExtResource("1_xejpf")
+scene = ExtResource("2_gnmop")
+metadata/_custom_type_script = "uid://dh8loacda5br2"
+
+[sub_resource type="Resource" id="Resource_8agqq"]
+script = ExtResource("1_xejpf")
+cell = Vector2i(1, 0)
+scene = ExtResource("3_8agqq")
+metadata/_custom_type_script = "uid://dh8loacda5br2"
+
+[resource]
+script = ExtResource("2_otsrr")
+rooms = Array[ExtResource("1_xejpf")]([SubResource("Resource_gnmop"), SubResource("Resource_8agqq")])
+metadata/_custom_type_script = "uid://bfciary4cnlrk"
