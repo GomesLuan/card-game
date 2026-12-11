@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://xn7g3vglkugg"]
+
+[ext_resource type="Script" uid="uid://bklqxl2ewwieo" path="res://main.gd" id="1_h2yge"]
+[ext_resource type="PackedScene" uid="uid://d0ql1mo5l7djg" path="res://rooms/room_01.tscn" id="2_1bvp3"]
+[ext_resource type="PackedScene" uid="uid://nvroa0dxyitp" path="res://player/player.tscn" id="3_lquwl"]
+
+[node name="Main" type="Node2D" unique_id=382358249]
+script = ExtResource("1_h2yge")
+first_room = ExtResource("2_1bvp3")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1485343678]
+position = Vector2(160, 88)
+zoom = Vector2(4, 4)
+editor_draw_screen = false
+
+[node name="RoomHolder" type="Node2D" parent="." unique_id=92759118]
+
+[node name="Player" parent="." unique_id=917210933 instance=ExtResource("3_lquwl")]
