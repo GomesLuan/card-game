@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://c3fj2na7fd45q"]
+
+[ext_resource type="Script" uid="uid://62nmd5k3uvno" path="res://cards/effect.gd" id="1_kgc3m"]
+[ext_resource type="Script" uid="uid://dgceobyq3vhy" path="res://cards/card_data.gd" id="1_lg0p8"]
+[ext_resource type="Script" uid="uid://bgywwbc2wjcsk" path="res://cards/damage_effect.gd" id="2_hdmu8"]
+
+[sub_resource type="Resource" id="Resource_l2vlf"]
+script = ExtResource("2_hdmu8")
+amount = 14
+metadata/_custom_type_script = "uid://bgywwbc2wjcsk"
+
+[resource]
+script = ExtResource("1_lg0p8")
+card_name = "Heavy blow"
+cost = 2
+effects = Array[ExtResource("1_kgc3m")]([SubResource("Resource_l2vlf")])
+metadata/_custom_type_script = "uid://dgceobyq3vhy"

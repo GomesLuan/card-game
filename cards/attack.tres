@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://dfk0sonxos2up"]
+
+[ext_resource type="Script" uid="uid://dgceobyq3vhy" path="res://cards/card_data.gd" id="1_dg6u1"]
+[ext_resource type="Script" uid="uid://62nmd5k3uvno" path="res://cards/effect.gd" id="1_wdaa8"]
+[ext_resource type="Script" uid="uid://bgywwbc2wjcsk" path="res://cards/damage_effect.gd" id="2_mmdk4"]
+
+[sub_resource type="Resource" id="Resource_eg30i"]
+script = ExtResource("2_mmdk4")
+amount = 6
+metadata/_custom_type_script = "uid://bgywwbc2wjcsk"
+
+[resource]
+script = ExtResource("1_dg6u1")
+card_name = "Attack"
+effects = Array[ExtResource("1_wdaa8")]([SubResource("Resource_eg30i")])
+metadata/_custom_type_script = "uid://dgceobyq3vhy"
