@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://bqlj4rxhlvapu"]
+
+[ext_resource type="Script" uid="uid://d0aq5yqorhhun" path="res://game_state/game_state.gd" id="1_trw2i"]
+[ext_resource type="Script" uid="uid://dgceobyq3vhy" path="res://cards/card_data.gd" id="2_i6q3u"]
+[ext_resource type="Resource" uid="uid://dfk0sonxos2up" path="res://cards/attack.tres" id="3_2afif"]
+[ext_resource type="Resource" uid="uid://dlxpwv1kmjd3d" path="res://cards/defense.tres" id="4_g2oga"]
+[ext_resource type="Resource" uid="uid://c3fj2na7fd45q" path="res://cards/heavy_blow.tres" id="5_j2pne"]
+[ext_resource type="Resource" uid="uid://civiufn2cfjqa" path="res://cards/fury.tres" id="6_a5ilp"]
+[ext_resource type="Resource" uid="uid://qmvm3oh5uoti" path="res://cards/provoke.tres" id="7_k8qih"]
+
+[node name="GameState" type="Node" unique_id=1900419273]
+script = ExtResource("1_trw2i")
+starting_deck = Array[ExtResource("2_i6q3u")]([ExtResource("3_2afif"), ExtResource("3_2afif"), ExtResource("3_2afif"), ExtResource("3_2afif"), ExtResource("3_2afif"), ExtResource("4_g2oga"), ExtResource("4_g2oga"), ExtResource("4_g2oga"), ExtResource("4_g2oga"), ExtResource("5_j2pne"), ExtResource("6_a5ilp"), ExtResource("7_k8qih")])

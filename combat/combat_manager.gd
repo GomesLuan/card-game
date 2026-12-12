@@ -12,13 +12,15 @@ var deck := Deck.new()
 var state: State
 var stamina: int
 
-var player := Combatant.new(50)
+var player: Combatant
 var enemy: Combatant
 var enemy_data: EnemyData
 var current_intent: EnemyAction
 var _intent_index := 0
 
-func start(cards: Array[CardData], data: EnemyData) -> void:
+func start(cards: Array[CardData], data: EnemyData, hp: int, max_hp: int) -> void:
+	player = Combatant.new(max_hp)
+	player.hp = hp
 	enemy_data = data
 	enemy = Combatant.new(data.max_hp)
 	deck.setup(cards)

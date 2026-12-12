@@ -1,13 +1,14 @@
+class_name CombatUI
 extends Control
 
-@export var starting_deck: Array[CardData]
-@export var enemy: EnemyData
+signal combat_finished(won: bool, remaining_hp: int)
 
 @onready var enemy_label: Label = %EnemyLabel
 @onready var result_label: Label = %ResultLabel
 @onready var player_label: Label = %PlayerLabel
 @onready var hand_box: HBoxContainer = %HandBox
 @onready var end_turn_button: Button = %EndTurnButton
+@onready var continue_button: Button = %ContinueButton
 
 var combat := CombatManager.new()
 
@@ -15,7 +16,11 @@ func _ready() -> void:
 	add_child(combat)
 	combat.state_changed.connect(func(_s): refresh())
 	end_turn_button.pressed.connect(_on_end_turn_pressed)
-	combat.start(starting_deck, enemy)
+	continue_button.pressed.connect(_on_continue_pressed)
+	continue_button.hide()
+
+func begin(deck: Array[CardData], enemy_data: EnemyData, hp: int, max_hp: int) -> void:
+	combat.start(deck, enemy_data, hp, max_hp)
 
 func _on_card_pressed(card: CardData) -> void:
 	combat.play_card(card)
@@ -24,6 +29,9 @@ func _on_card_pressed(card: CardData) -> void:
 func _on_end_turn_pressed() -> void:
 	combat.end_turn()
 	refresh()
+
+func _on_continue_pressed() -> void:
+	combat_finished.emit(combat.state == CombatManager.State.WON, combat.player.hp)
 
 func refresh() -> void:
 	enemy_label.text = "%s  |  HP: %d  |  Bloqueio: %d\n%s\nIntenção: %s" % [
@@ -56,3 +64,4 @@ func refresh() -> void:
 			result_label.text = "DERROTA..."
 		_:
 			result_label.text = ""
+	continue_button.visible = combat.state in [CombatManager.State.WON, CombatManager.State.LOST]

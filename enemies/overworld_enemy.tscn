@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://delckx0h2gmyo"]
+
+[ext_resource type="Script" uid="uid://crphdenarh1qc" path="res://enemies/overworld_enemy.gd" id="1_unoqt"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3quyo"]
+size = Vector2(12, 12)
+
+[node name="OverworldEnemy" type="Area2D" unique_id=2137263652]
+script = ExtResource("1_unoqt")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=777384189]
+shape = SubResource("RectangleShape2D_3quyo")
