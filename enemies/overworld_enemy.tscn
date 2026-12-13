@@ -7,6 +7,8 @@ size = Vector2(12, 12)
 
 [node name="OverworldEnemy" type="Area2D" unique_id=2137263652]
 script = ExtResource("1_unoqt")
+vision_range = 80.0
+vision_angle = 70.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=777384189]
 shape = SubResource("RectangleShape2D_3quyo")
