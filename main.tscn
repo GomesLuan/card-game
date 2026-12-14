@@ -4,6 +4,7 @@
 [ext_resource type="Resource" uid="uid://08tof6nisr25" path="res://world/world_map.tres" id="2_h2yge"]
 [ext_resource type="PackedScene" uid="uid://bi1evqplspe0n" path="res://ui/combat_ui.tscn" id="3_1bvp3"]
 [ext_resource type="PackedScene" uid="uid://nvroa0dxyitp" path="res://player/player.tscn" id="3_lquwl"]
+[ext_resource type="PackedScene" uid="uid://s1ha5sf1oef0" path="res://ui/inventory_menu.tscn" id="5_lquwl"]
 
 [node name="Main" type="Node2D" unique_id=382358249]
 script = ExtResource("1_h2yge")
@@ -50,3 +51,8 @@ theme_override_font_sizes/font_size = 24
 horizontal_alignment = 1
 
 [node name="CombatLayer" type="CanvasLayer" parent="." unique_id=732220972]
+
+[node name="MenuLayer" type="CanvasLayer" parent="." unique_id=907301017]
+layer = 2
+
+[node name="InventoryMenu" parent="MenuLayer" unique_id=158733006 instance=ExtResource("5_lquwl")]

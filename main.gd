@@ -16,19 +16,22 @@ const ENTER_OFFSET := 8.0
 @onready var prompt_label: Label = $HudLayer/PromptLabel
 @onready var toast_label: Label = $HudLayer/ToastLabel
 @onready var combat_layer: CanvasLayer = $CombatLayer
+@onready var inventory_menu: InventoryMenu = $MenuLayer/InventoryMenu
 
 var current_cell: Vector2i
 var current_room: Node2D
 var in_combat := false
+var in_menu := false
 var _combat_enemy: OverworldEnemy
 var _active_interactable: Interactable
 var _toast_tween: Tween
-var _quiet_until := 0  # até esse instante (ms) não mostra aviso de "Jogo salvo"
+var _quiet_until := 0  
 
 func _ready() -> void:
 	_quiet_until = Time.get_ticks_msec() + 500
 	toast_label.hide()
 	GameState.item_added.connect(_on_item_added)
+	inventory_menu.close_requested.connect(_close_menu)
 	_update_hud()
 	if GameState.has_save_point:
 		current_cell = GameState.save_cell
@@ -38,7 +41,7 @@ func _ready() -> void:
 		_load_room(world_map.get_room(start_cell), start_position)
 
 func _physics_process(_delta: float) -> void:
-	if in_combat:
+	if in_combat or in_menu:
 		return
 	var p := player.global_position
 	var dir := Vector2i.ZERO
@@ -54,7 +57,12 @@ func _physics_process(_delta: float) -> void:
 		_try_change_room(dir)
 
 func _unhandled_input(event: InputEvent) -> void:
-	if in_combat or not is_instance_valid(_active_interactable):
+	if in_combat or in_menu:
+		return
+	if event.is_action_pressed("open_menu"):
+		_open_menu()
+		return
+	if not is_instance_valid(_active_interactable):
 		return
 	if event.is_action_pressed("interact") and _active_interactable.can_interact():
 		_active_interactable.interact()
@@ -166,6 +174,21 @@ func _set_exploration_active(active: bool) -> void:
 	world.process_mode = Node.PROCESS_MODE_INHERIT if active else Node.PROCESS_MODE_DISABLED
 	world.visible = active
 	hud_layer.visible = active
+
+# --- Menu ---
+
+func _open_menu() -> void:
+	in_menu = true
+	world.process_mode = Node.PROCESS_MODE_DISABLED  # congela o mundo, mas deixa visível
+	hud_layer.visible = false
+	inventory_menu.open()
+
+func _close_menu() -> void:
+	inventory_menu.hide()
+	in_menu = false
+	world.process_mode = Node.PROCESS_MODE_INHERIT
+	hud_layer.visible = true
+	_update_hud()
 
 # --- HUD ---
 

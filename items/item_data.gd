@@ -1,9 +1,10 @@
 class_name ItemData
 extends Resource
 
-# categorias provisórias, ajuste quando definir os itens de verdade
-enum Category { EQUIPMENT, UPGRADE, TOOL, KEY }
+enum Category { EQUIPMENT, TOOL, KEY, CONSUMABLE }
+
+const CATEGORY_NAMES := ["Equipamento", "Ferramenta", "Item-chave", "Consumível"]
 
 @export var item_name := ""
 @export_multiline var description := ""
-@export var category: Category = Category.UPGRADE
+@export var category: Category = Category.KEY

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3 uid="uid://y2o7ua23f1q0"]
+
+[ext_resource type="Script" uid="uid://df655fv5fkv7c" path="res://items/stat_block.gd" id="1_8j237"]
+[ext_resource type="Script" uid="uid://bjbhpebudlggx" path="res://items/equipment_data.gd" id="1_gqyut"]
+
+[sub_resource type="Resource" id="Resource_8j237"]
+script = ExtResource("1_8j237")
+magic = 1
+vigor = 1
+metadata/_custom_type_script = "uid://df655fv5fkv7c"
+
+[resource]
+script = ExtResource("1_gqyut")
+slot = 5
+bonuses = SubResource("Resource_8j237")
+item_name = "Anel Estranho"
+description = "Um anel esquisito com um poder revigorante."
+metadata/_custom_type_script = "uid://bjbhpebudlggx"

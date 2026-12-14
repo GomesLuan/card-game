@@ -7,7 +7,18 @@
 [ext_resource type="Resource" uid="uid://c3fj2na7fd45q" path="res://cards/heavy_blow.tres" id="5_j2pne"]
 [ext_resource type="Resource" uid="uid://civiufn2cfjqa" path="res://cards/fury.tres" id="6_a5ilp"]
 [ext_resource type="Resource" uid="uid://qmvm3oh5uoti" path="res://cards/provoke.tres" id="7_k8qih"]
+[ext_resource type="Script" uid="uid://df655fv5fkv7c" path="res://items/stat_block.gd" id="8_i6q3u"]
+
+[sub_resource type="Resource" id="Resource_kejro"]
+script = ExtResource("8_i6q3u")
+strength = 5
+defense = 3
+dexterity = 4
+magic = 2
+vigor = 4
+metadata/_custom_type_script = "uid://df655fv5fkv7c"
 
 [node name="GameState" type="Node" unique_id=1900419273]
 script = ExtResource("1_trw2i")
 starting_deck = Array[ExtResource("2_i6q3u")]([ExtResource("3_2afif"), ExtResource("3_2afif"), ExtResource("3_2afif"), ExtResource("3_2afif"), ExtResource("3_2afif"), ExtResource("4_g2oga"), ExtResource("4_g2oga"), ExtResource("4_g2oga"), ExtResource("4_g2oga"), ExtResource("5_j2pne"), ExtResource("6_a5ilp"), ExtResource("7_k8qih")])
+base_stats = SubResource("Resource_kejro")

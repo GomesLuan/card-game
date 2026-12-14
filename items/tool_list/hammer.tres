@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://clmqwir4bo1ey"]
+
+[ext_resource type="Script" uid="uid://dbl8u41augp5j" path="res://items/item_data.gd" id="1_igtx0"]
+
+[resource]
+script = ExtResource("1_igtx0")
+item_name = "Martelo"
+description = "Um martelo pequeno."
+category = 1
+metadata/_custom_type_script = "uid://dbl8u41augp5j"

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://csmndf0d4yh5r"]
+
+[ext_resource type="Script" uid="uid://dbl8u41augp5j" path="res://items/item_data.gd" id="1_88vhu"]
+
+[resource]
+script = ExtResource("1_88vhu")
+item_name = "Poção"
+description = "Essa poção cura qualquer ferida."
+category = 3
+metadata/_custom_type_script = "uid://dbl8u41augp5j"

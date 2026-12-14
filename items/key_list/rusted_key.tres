@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://bl33uqdm8bnjm"]
+
+[ext_resource type="Script" uid="uid://dbl8u41augp5j" path="res://items/item_data.gd" id="1_yid75"]
+
+[resource]
+script = ExtResource("1_yid75")
+item_name = "Chave Enferrujada"
+description = "Uma chave desgastada pelo tempo."
+metadata/_custom_type_script = "uid://dbl8u41augp5j"

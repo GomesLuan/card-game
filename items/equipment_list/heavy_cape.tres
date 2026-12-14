@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="EquipmentData" format=3 uid="uid://bw1yhjxce203"]
+
+[ext_resource type="Script" uid="uid://df655fv5fkv7c" path="res://items/stat_block.gd" id="1_jgcxe"]
+[ext_resource type="Script" uid="uid://bjbhpebudlggx" path="res://items/equipment_data.gd" id="1_okrgk"]
+
+[sub_resource type="Resource" id="Resource_jgcxe"]
+script = ExtResource("1_jgcxe")
+defense = 2
+dexterity = -1
+metadata/_custom_type_script = "uid://df655fv5fkv7c"
+
+[resource]
+script = ExtResource("1_okrgk")
+slot = 3
+bonuses = SubResource("Resource_jgcxe")
+item_name = "Capa Pesada"
+description = "Vestir essa capa de faz sentir mais lento."
+metadata/_custom_type_script = "uid://bjbhpebudlggx"

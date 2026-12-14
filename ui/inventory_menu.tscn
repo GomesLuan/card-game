@@ -1,0 +1,104 @@
+[gd_scene format=3 uid="uid://s1ha5sf1oef0"]
+
+[ext_resource type="Script" uid="uid://cq3v5r0i2fsc4" path="res://ui/inventory_menu.gd" id="1_vaigm"]
+
+[node name="InventoryMenu" type="Control" unique_id=158733006]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_vaigm")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1019266501]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.8509804)
+
+[node name="Margin" type="MarginContainer" parent="." unique_id=556515009]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 32
+
+[node name="Tabs" type="TabContainer" parent="Margin" unique_id=541211053]
+unique_name_in_owner = true
+layout_mode = 2
+current_tab = 0
+
+[node name="InventoryTab" type="HBoxContainer" parent="Margin/Tabs" unique_id=1703004476]
+layout_mode = 2
+metadata/_tab_index = 0
+
+[node name="LeftPanel" type="VBoxContainer" parent="Margin/Tabs/InventoryTab" unique_id=924931442]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="EquipTitle" type="Label" parent="Margin/Tabs/InventoryTab/LeftPanel" unique_id=259366016]
+layout_mode = 2
+text = "Equipamento"
+
+[node name="SlotGrid" type="GridContainer" parent="Margin/Tabs/InventoryTab/LeftPanel" unique_id=268245020]
+unique_name_in_owner = true
+layout_mode = 2
+columns = 2
+
+[node name="StatsTitle" type="Label" parent="Margin/Tabs/InventoryTab/LeftPanel" unique_id=158486405]
+layout_mode = 2
+text = "Atributos"
+
+[node name="StatsLabel" type="RichTextLabel" parent="Margin/Tabs/InventoryTab/LeftPanel" unique_id=734066573]
+unique_name_in_owner = true
+layout_mode = 2
+bbcode_enabled = true
+fit_content = true
+
+[node name="RightPanel" type="VBoxContainer" parent="Margin/Tabs/InventoryTab" unique_id=1029516658]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 2.0
+
+[node name="SearchEdit" type="LineEdit" parent="Margin/Tabs/InventoryTab/RightPanel" unique_id=1154266830]
+unique_name_in_owner = true
+layout_mode = 2
+placeholder_text = "Pesquisar item..."
+clear_button_enabled = true
+
+[node name="FilterBar" type="HBoxContainer" parent="Margin/Tabs/InventoryTab/RightPanel" unique_id=816687444]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="ItemList" type="ItemList" parent="Margin/Tabs/InventoryTab/RightPanel" unique_id=444965393]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="DetailLabel" type="RichTextLabel" parent="Margin/Tabs/InventoryTab/RightPanel" unique_id=1537683446]
+unique_name_in_owner = true
+layout_mode = 2
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+
+[node name="ActionButton" type="Button" parent="Margin/Tabs/InventoryTab/RightPanel" unique_id=925351394]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="DeckTab" type="Label" parent="Margin/Tabs" unique_id=1790908311]
+visible = false
+layout_mode = 2
+text = "Montagem de deck (em breve)"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_tab_index = 1

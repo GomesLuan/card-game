@@ -5,7 +5,12 @@
 [ext_resource type="PackedScene" uid="uid://delckx0h2gmyo" path="res://enemies/overworld_enemy.tscn" id="3_hic3l"]
 [ext_resource type="Resource" uid="uid://gvm7b6exf2lj" path="res://enemies/slime.tres" id="4_iuil2"]
 [ext_resource type="PackedScene" uid="uid://2b5h3n5tkota" path="res://items/chest.tscn" id="5_2pbdu"]
-[ext_resource type="Resource" uid="uid://dqt82ob2cagly" path="res://items/steel_sword.tres" id="6_mqfv4"]
+[ext_resource type="Resource" uid="uid://bl33uqdm8bnjm" path="res://items/key_list/rusted_key.tres" id="6_o0qti"]
+[ext_resource type="Resource" uid="uid://clmqwir4bo1ey" path="res://items/tool_list/hammer.tres" id="7_sgwsv"]
+[ext_resource type="PackedScene" uid="uid://cqmococ2sjlif" path="res://items/item_pickup.tscn" id="8_c6vl8"]
+[ext_resource type="Resource" uid="uid://y2o7ua23f1q0" path="res://items/equipment_list/strange_ring.tres" id="9_f6b2h"]
+[ext_resource type="Resource" uid="uid://cwbw44t7abj7p" path="res://items/equipment_list/wooden_shield.tres" id="10_oy2s7"]
+[ext_resource type="Resource" uid="uid://csmndf0d4yh5r" path="res://items/consumable_list/potion.tres" id="11_6lqa8"]
 
 [node name="Room_02" type="Node2D" unique_id=306193230]
 script = ExtResource("1_ajym0")
@@ -22,5 +27,25 @@ enemy_data = ExtResource("4_iuil2")
 
 [node name="Chest" parent="." unique_id=180526496 instance=ExtResource("5_2pbdu")]
 position = Vector2(160, 40)
-item = ExtResource("6_mqfv4")
+item = ExtResource("6_o0qti")
 prompt_text = "[E] Abrir"
+
+[node name="Chest2" parent="." unique_id=1136272759 instance=ExtResource("5_2pbdu")]
+position = Vector2(224, 40)
+item = ExtResource("7_sgwsv")
+prompt_text = "[E] Abrir"
+
+[node name="ItemPickup" parent="." unique_id=1408825686 instance=ExtResource("8_c6vl8")]
+position = Vector2(226, 133)
+item = ExtResource("9_f6b2h")
+prompt_text = "[E] Pegar"
+
+[node name="ItemPickup2" parent="." unique_id=334337275 instance=ExtResource("8_c6vl8")]
+position = Vector2(162, 133)
+item = ExtResource("10_oy2s7")
+prompt_text = "[E] Pegar"
+
+[node name="ItemPickup3" parent="." unique_id=1498320244 instance=ExtResource("8_c6vl8")]
+position = Vector2(96, 133)
+item = ExtResource("11_6lqa8")
+prompt_text = "[E] Pegar"

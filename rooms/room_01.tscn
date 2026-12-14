@@ -6,7 +6,10 @@
 [ext_resource type="Resource" uid="uid://gvm7b6exf2lj" path="res://enemies/slime.tres" id="4_xvxof"]
 [ext_resource type="PackedScene" uid="uid://bl3vbhcdksmoy" path="res://save_points/save_point.tscn" id="5_6f1i6"]
 [ext_resource type="PackedScene" uid="uid://cqmococ2sjlif" path="res://items/item_pickup.tscn" id="6_11117"]
-[ext_resource type="Resource" uid="uid://cr6fc323ggj6k" path="res://items/pickaxe.tres" id="7_dhk51"]
+[ext_resource type="Resource" uid="uid://bw1yhjxce203" path="res://items/equipment_list/heavy_cape.tres" id="7_6peq8"]
+[ext_resource type="Resource" uid="uid://ctlhmpub4d0kl" path="res://items/equipment_list/iron_sword.tres" id="8_h3tsb"]
+[ext_resource type="PackedScene" uid="uid://2b5h3n5tkota" path="res://items/chest.tscn" id="9_vg32c"]
+[ext_resource type="Resource" uid="uid://csmndf0d4yh5r" path="res://items/consumable_list/potion.tres" id="10_cnn6p"]
 
 [node name="Room_01" type="Node2D" unique_id=306193230]
 script = ExtResource("1_l6miq")
@@ -41,4 +44,15 @@ prompt_text = "[E] Descansar"
 
 [node name="ItemPickup" parent="." unique_id=1408825686 instance=ExtResource("6_11117")]
 position = Vector2(160, 40)
-item = ExtResource("7_dhk51")
+item = ExtResource("7_6peq8")
+prompt_text = "[E] Pegar"
+
+[node name="ItemPickup2" parent="." unique_id=49237118 instance=ExtResource("6_11117")]
+position = Vector2(208, 88)
+item = ExtResource("8_h3tsb")
+prompt_text = "[E] Pegar"
+
+[node name="Chest" parent="." unique_id=180526496 instance=ExtResource("9_vg32c")]
+position = Vector2(255, 40)
+item = ExtResource("10_cnn6p")
+prompt_text = "[E] Abrir"
