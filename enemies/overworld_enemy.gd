@@ -41,9 +41,7 @@ var _player: Node2D
 func _ready() -> void:
 	if Engine.is_editor_hint():
 		return
-	# ID automático: caminho da sala + caminho deste nó dentro dela
-	var root: Node = owner if owner != null else self
-	enemy_id = "%s:%s" % [root.scene_file_path, root.get_path_to(self)]
+	enemy_id = GameState.make_id(self)
 	if GameState.is_defeated(enemy_id):
 		queue_free()
 		return

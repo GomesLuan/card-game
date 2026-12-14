@@ -4,6 +4,8 @@
 [ext_resource type="TileSet" uid="uid://cas14pqlm2t2c" path="res://tilesets/dungeon.tres" id="2_hic3l"]
 [ext_resource type="PackedScene" uid="uid://delckx0h2gmyo" path="res://enemies/overworld_enemy.tscn" id="3_hic3l"]
 [ext_resource type="Resource" uid="uid://gvm7b6exf2lj" path="res://enemies/slime.tres" id="4_iuil2"]
+[ext_resource type="PackedScene" uid="uid://2b5h3n5tkota" path="res://items/chest.tscn" id="5_2pbdu"]
+[ext_resource type="Resource" uid="uid://dqt82ob2cagly" path="res://items/steel_sword.tres" id="6_mqfv4"]
 
 [node name="Room_02" type="Node2D" unique_id=306193230]
 script = ExtResource("1_ajym0")
@@ -17,3 +19,8 @@ tile_set = ExtResource("2_hic3l")
 [node name="OverworldEnemy" parent="Enemies" unique_id=2137263652 instance=ExtResource("3_hic3l")]
 position = Vector2(280, 88)
 enemy_data = ExtResource("4_iuil2")
+
+[node name="Chest" parent="." unique_id=180526496 instance=ExtResource("5_2pbdu")]
+position = Vector2(160, 40)
+item = ExtResource("6_mqfv4")
+prompt_text = "[E] Abrir"

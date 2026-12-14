@@ -1,5 +1,7 @@
 extends Node
 
+signal item_added(item: ItemData)
+
 const SAVE_PATH := "user://save.json"
 const SAVE_VERSION := 1
 
@@ -8,6 +10,7 @@ const SAVE_VERSION := 1
 
 var hp: int
 var deck: Array[CardData] = []
+var inventory: Array[ItemData] = []
 var defeated_enemies: Dictionary = {}  # id -> permanente (true) ou não (false)
 var flags: Dictionary = {}             # fatos permanentes: baú aberto, item coletado...
 var has_save_point := false
@@ -23,6 +26,7 @@ func new_game() -> void:
 	deck = starting_deck.duplicate()
 	defeated_enemies.clear()
 	flags.clear()
+	inventory.clear()
 	has_save_point = false
 
 func mark_defeated(id: String, permanent := false) -> void:
@@ -36,6 +40,19 @@ func set_flag(id: String) -> void:
 
 func has_flag(id: String) -> bool:
 	return flags.has(id)
+	
+func add_item(item: ItemData) -> void:
+	if item.resource_path.is_empty() or item.resource_path.contains("::"):
+		push_error("O item '%s' precisa ser um arquivo .tres salvo, não embutido na cena." % item.item_name)
+	inventory.append(item)
+	item_added.emit(item)
+
+func has_item(item: ItemData) -> bool:
+	return inventory.has(item)
+
+func make_id(node: Node) -> String:
+	var root: Node = node.owner if node.owner != null else node
+	return "%s:%s" % [root.scene_file_path, root.get_path_to(node)]
 
 func set_save_point(cell: Vector2i, pos: Vector2) -> void:
 	has_save_point = true
@@ -60,6 +77,7 @@ func save_game() -> void:
 		"deck": deck.map(func(card: CardData) -> String: return card.resource_path),
 		"defeated_enemies": defeated_enemies,
 		"flags": flags.keys(),
+		"inventory": inventory.map(func(item: ItemData) -> String: return item.resource_path),
 		"save_cell": [save_cell.x, save_cell.y],
 		"save_position": [save_position.x, save_position.y],
 	}
@@ -88,6 +106,10 @@ func load_game() -> bool:
 			deck.append(card)
 	if deck.is_empty():
 		deck = starting_deck.duplicate()
+	for path in data.get("inventory", []):
+		var item := load(path) as ItemData
+		if item != null:
+			inventory.append(item)
 	defeated_enemies = data.get("defeated_enemies", {})
 	for id in data.get("flags", []):
 		flags[id] = true

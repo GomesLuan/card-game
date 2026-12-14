@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://2b5h3n5tkota"]
+
+[ext_resource type="Script" uid="uid://cllb447xtahbb" path="res://items/chest.gd" id="1_ks5yb"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4x0s8"]
+size = Vector2(28, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3quyo"]
+size = Vector2(14, 10)
+
+[node name="Chest" type="Area2D" unique_id=180526496]
+script = ExtResource("1_ks5yb")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=989151471]
+shape = SubResource("RectangleShape2D_4x0s8")
+
+[node name="Body" type="StaticBody2D" parent="." unique_id=2093062343]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Body" unique_id=456853752]
+shape = SubResource("RectangleShape2D_3quyo")

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://dqt82ob2cagly"]
+
+[ext_resource type="Script" uid="uid://dbl8u41augp5j" path="res://items/item_data.gd" id="1_kjukx"]
+
+[resource]
+script = ExtResource("1_kjukx")
+item_name = "Steel Sword"
+description = "A sharp and durable sword."
+category = 0
+metadata/_custom_type_script = "uid://dbl8u41augp5j"

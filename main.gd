@@ -21,13 +21,14 @@ var current_cell: Vector2i
 var current_room: Node2D
 var in_combat := false
 var _combat_enemy: OverworldEnemy
-var _active_save_point: SavePoint
+var _active_interactable: Interactable
 var _toast_tween: Tween
 var _quiet_until := 0  # até esse instante (ms) não mostra aviso de "Jogo salvo"
 
 func _ready() -> void:
 	_quiet_until = Time.get_ticks_msec() + 500
 	toast_label.hide()
+	GameState.item_added.connect(_on_item_added)
 	_update_hud()
 	if GameState.has_save_point:
 		current_cell = GameState.save_cell
@@ -53,10 +54,11 @@ func _physics_process(_delta: float) -> void:
 		_try_change_room(dir)
 
 func _unhandled_input(event: InputEvent) -> void:
-	if in_combat or not is_instance_valid(_active_save_point):
+	if in_combat or not is_instance_valid(_active_interactable):
 		return
-	if event.is_action_pressed("interact"):
-		_rest()
+	if event.is_action_pressed("interact") and _active_interactable.can_interact():
+		_active_interactable.interact()
+		_refresh_prompt()
 
 # --- Salas ---
 
@@ -75,7 +77,7 @@ func _try_change_room(dir: Vector2i) -> void:
 
 func _load_room(scene: PackedScene, player_pos: Vector2) -> void:
 	assert(scene != null, "Não há sala na célula %s do WorldMap." % current_cell)
-	_active_save_point = null
+	_active_interactable = null
 	prompt_label.hide()
 	if current_room:
 		room_holder.remove_child(current_room)
@@ -85,24 +87,41 @@ func _load_room(scene: PackedScene, player_pos: Vector2) -> void:
 	player.global_position = player_pos
 	for enemy in get_tree().get_nodes_in_group("overworld_enemies"):
 		enemy.combat_requested.connect(_on_combat_requested)
-	for save_point in get_tree().get_nodes_in_group("save_points"):
-		save_point.player_entered.connect(_on_save_point_entered)
-		save_point.player_exited.connect(_on_save_point_exited)
+	for interactable in get_tree().get_nodes_in_group("interactables"):
+		interactable.player_entered.connect(_on_interactable_entered)
+		interactable.player_exited.connect(_on_interactable_exited)
+		if interactable is SavePoint:
+			interactable.stepped_on.connect(_on_save_point_stepped)
+			interactable.rest_requested.connect(_rest)
+
+# --- Interagíveis ---
+
+func _on_interactable_entered(interactable: Interactable) -> void:
+	_active_interactable = interactable
+	_refresh_prompt()
+
+func _on_interactable_exited(interactable: Interactable) -> void:
+	if _active_interactable == interactable:
+		_active_interactable = null
+		_refresh_prompt()
+
+func _refresh_prompt() -> void:
+	var available := is_instance_valid(_active_interactable) and _active_interactable.can_interact()
+	prompt_label.visible = available
+	if available:
+		prompt_label.text = _active_interactable.prompt_text
+
+func _on_item_added(item: ItemData) -> void:
+	_update_hud()
+	_show_toast("Obteve: %s" % item.item_name)
 
 # --- Save points ---
 
-func _on_save_point_entered(save_point: SavePoint) -> void:
-	_active_save_point = save_point
+func _on_save_point_stepped(save_point: SavePoint) -> void:
 	GameState.set_save_point(current_cell, save_point.global_position)
 	GameState.save_game()  # save automático ao pisar
-	prompt_label.show()
 	if Time.get_ticks_msec() > _quiet_until:
 		_show_toast("Jogo salvo")
-
-func _on_save_point_exited(save_point: SavePoint) -> void:
-	if _active_save_point == save_point:
-		_active_save_point = null
-		prompt_label.hide()
 
 func _rest() -> void:
 	GameState.rest()
@@ -151,7 +170,7 @@ func _set_exploration_active(active: bool) -> void:
 # --- HUD ---
 
 func _update_hud() -> void:
-	hp_label.text = "HP: %d/%d" % [GameState.hp, GameState.max_hp]
+	hp_label.text = "HP: %d/%d   Itens: %d" % [GameState.hp, GameState.max_hp, GameState.inventory.size()]
 
 func _show_toast(text: String) -> void:
 	toast_label.text = text

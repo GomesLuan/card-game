@@ -5,6 +5,8 @@
 [ext_resource type="PackedScene" uid="uid://delckx0h2gmyo" path="res://enemies/overworld_enemy.tscn" id="3_l6miq"]
 [ext_resource type="Resource" uid="uid://gvm7b6exf2lj" path="res://enemies/slime.tres" id="4_xvxof"]
 [ext_resource type="PackedScene" uid="uid://bl3vbhcdksmoy" path="res://save_points/save_point.tscn" id="5_6f1i6"]
+[ext_resource type="PackedScene" uid="uid://cqmococ2sjlif" path="res://items/item_pickup.tscn" id="6_11117"]
+[ext_resource type="Resource" uid="uid://cr6fc323ggj6k" path="res://items/pickaxe.tres" id="7_dhk51"]
 
 [node name="Room_01" type="Node2D" unique_id=306193230]
 script = ExtResource("1_l6miq")
@@ -35,3 +37,8 @@ position = Vector2(0, 40)
 
 [node name="SavePoint" parent="." unique_id=903271596 instance=ExtResource("5_6f1i6")]
 position = Vector2(160, 140)
+prompt_text = "[E] Descansar"
+
+[node name="ItemPickup" parent="." unique_id=1408825686 instance=ExtResource("6_11117")]
+position = Vector2(160, 40)
+item = ExtResource("7_dhk51")
