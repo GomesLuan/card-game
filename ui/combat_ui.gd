@@ -64,4 +64,9 @@ func refresh() -> void:
 			result_label.text = "DERROTA..."
 		_:
 			result_label.text = ""
-	continue_button.visible = combat.state in [CombatManager.State.WON, CombatManager.State.LOST]
+	var finished := combat.state in [CombatManager.State.WON, CombatManager.State.LOST]
+	continue_button.visible = finished
+	if combat.state == CombatManager.State.LOST:
+		continue_button.text = "Carregar último jogo salvo" if GameState.has_save_point else "Recomeçar"
+	else:
+		continue_button.text = "Continuar"

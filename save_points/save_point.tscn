@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://bl3vbhcdksmoy"]
+
+[ext_resource type="Script" uid="uid://ci5my6kcovuev" path="res://save_points/save_point.gd" id="1_mbo1f"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_4x0s8"]
+radius = 12.0
+
+[node name="SavePoint" type="Area2D" unique_id=903271596]
+script = ExtResource("1_mbo1f")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=444524682]
+shape = SubResource("CircleShape2D_4x0s8")

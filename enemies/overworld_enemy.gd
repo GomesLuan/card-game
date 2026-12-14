@@ -5,6 +5,7 @@ extends Area2D
 signal combat_requested(enemy: OverworldEnemy)
 
 @export var enemy_data: EnemyData
+@export var respawns := true
 
 @export_group("Visão")
 @export var aggressive := false:

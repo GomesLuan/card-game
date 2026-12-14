@@ -21,4 +21,32 @@ editor_draw_screen = false
 
 [node name="Player" parent="World" unique_id=917210933 instance=ExtResource("3_lquwl")]
 
+[node name="HudLayer" type="CanvasLayer" parent="." unique_id=841022692]
+
+[node name="HpLabel" type="Label" parent="HudLayer" unique_id=2092245517]
+offset_top = -1.0
+offset_right = 40.0
+offset_bottom = 22.0
+theme_override_font_sizes/font_size = 24
+
+[node name="PromptLabel" type="Label" parent="HudLayer" unique_id=1053400263]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -23.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 24
+text = "[E] Descansar"
+horizontal_alignment = 1
+
+[node name="ToastLabel" type="Label" parent="HudLayer" unique_id=1995543949]
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 23.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 24
+horizontal_alignment = 1
+
 [node name="CombatLayer" type="CanvasLayer" parent="." unique_id=732220972]

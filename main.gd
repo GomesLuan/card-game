@@ -11,16 +11,30 @@ const ENTER_OFFSET := 8.0
 @onready var world: Node2D = $World
 @onready var player: CharacterBody2D = $World/Player
 @onready var room_holder: Node2D = $World/RoomHolder
+@onready var hud_layer: CanvasLayer = $HudLayer
+@onready var hp_label: Label = $HudLayer/HpLabel
+@onready var prompt_label: Label = $HudLayer/PromptLabel
+@onready var toast_label: Label = $HudLayer/ToastLabel
 @onready var combat_layer: CanvasLayer = $CombatLayer
 
 var current_cell: Vector2i
 var current_room: Node2D
 var in_combat := false
 var _combat_enemy: OverworldEnemy
+var _active_save_point: SavePoint
+var _toast_tween: Tween
+var _quiet_until := 0  # até esse instante (ms) não mostra aviso de "Jogo salvo"
 
 func _ready() -> void:
-	current_cell = start_cell
-	_load_room(world_map.get_room(start_cell), start_position)
+	_quiet_until = Time.get_ticks_msec() + 500
+	toast_label.hide()
+	_update_hud()
+	if GameState.has_save_point:
+		current_cell = GameState.save_cell
+		_load_room(world_map.get_room(current_cell), GameState.save_position)
+	else:
+		current_cell = start_cell
+		_load_room(world_map.get_room(start_cell), start_position)
 
 func _physics_process(_delta: float) -> void:
 	if in_combat:
@@ -38,6 +52,14 @@ func _physics_process(_delta: float) -> void:
 	if dir != Vector2i.ZERO:
 		_try_change_room(dir)
 
+func _unhandled_input(event: InputEvent) -> void:
+	if in_combat or not is_instance_valid(_active_save_point):
+		return
+	if event.is_action_pressed("interact"):
+		_rest()
+
+# --- Salas ---
+
 func _try_change_room(dir: Vector2i) -> void:
 	var next_scene := world_map.get_room(current_cell + dir)
 	if next_scene == null:
@@ -53,6 +75,8 @@ func _try_change_room(dir: Vector2i) -> void:
 
 func _load_room(scene: PackedScene, player_pos: Vector2) -> void:
 	assert(scene != null, "Não há sala na célula %s do WorldMap." % current_cell)
+	_active_save_point = null
+	prompt_label.hide()
 	if current_room:
 		room_holder.remove_child(current_room)
 		current_room.queue_free()
@@ -61,6 +85,35 @@ func _load_room(scene: PackedScene, player_pos: Vector2) -> void:
 	player.global_position = player_pos
 	for enemy in get_tree().get_nodes_in_group("overworld_enemies"):
 		enemy.combat_requested.connect(_on_combat_requested)
+	for save_point in get_tree().get_nodes_in_group("save_points"):
+		save_point.player_entered.connect(_on_save_point_entered)
+		save_point.player_exited.connect(_on_save_point_exited)
+
+# --- Save points ---
+
+func _on_save_point_entered(save_point: SavePoint) -> void:
+	_active_save_point = save_point
+	GameState.set_save_point(current_cell, save_point.global_position)
+	GameState.save_game()  # save automático ao pisar
+	prompt_label.show()
+	if Time.get_ticks_msec() > _quiet_until:
+		_show_toast("Jogo salvo")
+
+func _on_save_point_exited(save_point: SavePoint) -> void:
+	if _active_save_point == save_point:
+		_active_save_point = null
+		prompt_label.hide()
+
+func _rest() -> void:
+	GameState.rest()
+	GameState.save_game()  # descansar também salva
+	_quiet_until = Time.get_ticks_msec() + 500
+	_update_hud()
+	# recarregar a sala faz os inimigos derrotados reaparecerem
+	_load_room(world_map.get_room(current_cell), player.global_position)
+	_show_toast("Você descansou. Os inimigos retornaram.")
+
+# --- Combate ---
 
 func _on_combat_requested(enemy: OverworldEnemy) -> void:
 	if in_combat:
@@ -80,16 +133,32 @@ func _on_combat_finished(won: bool, remaining_hp: int, combat_ui: CombatUI) -> v
 	combat_ui.queue_free()
 	if won:
 		GameState.hp = remaining_hp
-		GameState.mark_defeated(_combat_enemy.enemy_id)
+		GameState.mark_defeated(_combat_enemy.enemy_id, not _combat_enemy.respawns)
 		_combat_enemy.queue_free()
 		_combat_enemy = null
+		_update_hud()
 		_set_exploration_active(true)
 		in_combat = false
 	else:
-		# provisório, até existir fogueira: recomeça tudo
-		GameState.new_game()
+		GameState.load_last_save()
 		get_tree().reload_current_scene()
 
 func _set_exploration_active(active: bool) -> void:
 	world.process_mode = Node.PROCESS_MODE_INHERIT if active else Node.PROCESS_MODE_DISABLED
 	world.visible = active
+	hud_layer.visible = active
+
+# --- HUD ---
+
+func _update_hud() -> void:
+	hp_label.text = "HP: %d/%d" % [GameState.hp, GameState.max_hp]
+
+func _show_toast(text: String) -> void:
+	toast_label.text = text
+	toast_label.modulate.a = 1.0
+	toast_label.show()
+	if _toast_tween:
+		_toast_tween.kill()
+	_toast_tween = create_tween()
+	_toast_tween.tween_interval(1.5)
+	_toast_tween.tween_property(toast_label, "modulate:a", 0.0, 0.5)

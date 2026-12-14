@@ -1,25 +1,97 @@
 extends Node
 
+const SAVE_PATH := "user://save.json"
+const SAVE_VERSION := 1
+
 @export var starting_deck: Array[CardData] = []
 @export var max_hp: int = 50
 
 var hp: int
 var deck: Array[CardData] = []
-var defeated_enemies: Dictionary = {}  # id do inimigo -> true
+var defeated_enemies: Dictionary = {}  # id -> permanente (true) ou não (false)
+var flags: Dictionary = {}             # fatos permanentes: baú aberto, item coletado...
+var has_save_point := false
+var save_cell := Vector2i.ZERO
+var save_position := Vector2.ZERO
 
 func _ready() -> void:
-	new_game()
+	if not load_game():
+		new_game()
 
 func new_game() -> void:
 	hp = max_hp
 	deck = starting_deck.duplicate()
 	defeated_enemies.clear()
+	flags.clear()
+	has_save_point = false
 
-func mark_defeated(id: String) -> void:
-	defeated_enemies[id] = true
+func mark_defeated(id: String, permanent := false) -> void:
+	defeated_enemies[id] = permanent
 
 func is_defeated(id: String) -> bool:
 	return defeated_enemies.has(id)
 
-func respawn_enemies() -> void:  # será usada pela fogueira
-	defeated_enemies.clear()
+func set_flag(id: String) -> void:
+	flags[id] = true
+
+func has_flag(id: String) -> bool:
+	return flags.has(id)
+
+func set_save_point(cell: Vector2i, pos: Vector2) -> void:
+	has_save_point = true
+	save_cell = cell
+	save_position = pos
+
+# Descansar: vida cheia e inimigos de volta (exceto os permanentes)
+func rest() -> void:
+	hp = max_hp
+	for id in defeated_enemies.keys():
+		if not defeated_enemies[id]:
+			defeated_enemies.erase(id)
+
+func load_last_save() -> void:
+	if not load_game():
+		new_game()
+
+func save_game() -> void:
+	var data := {
+		"version": SAVE_VERSION,
+		"hp": hp,
+		"deck": deck.map(func(card: CardData) -> String: return card.resource_path),
+		"defeated_enemies": defeated_enemies,
+		"flags": flags.keys(),
+		"save_cell": [save_cell.x, save_cell.y],
+		"save_position": [save_position.x, save_position.y],
+	}
+	var file := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
+	if file == null:
+		push_error("Falha ao salvar: %s" % error_string(FileAccess.get_open_error()))
+		return
+	file.store_string(JSON.stringify(data, "\t"))
+
+func load_game() -> bool:
+	if not FileAccess.file_exists(SAVE_PATH):
+		return false
+	var file := FileAccess.open(SAVE_PATH, FileAccess.READ)
+	if file == null:
+		return false
+	var data: Variant = JSON.parse_string(file.get_as_text())
+	if typeof(data) != TYPE_DICTIONARY:
+		push_error("Save inválido; começando um jogo novo.")
+		return false
+	new_game()
+	hp = int(data.get("hp", max_hp))
+	deck.clear()
+	for path in data.get("deck", []):
+		var card := load(path) as CardData
+		if card != null:
+			deck.append(card)
+	if deck.is_empty():
+		deck = starting_deck.duplicate()
+	defeated_enemies = data.get("defeated_enemies", {})
+	for id in data.get("flags", []):
+		flags[id] = true
+	var cell: Array = data.get("save_cell", [0, 0])
+	var pos: Array = data.get("save_position", [0, 0])
+	set_save_point(Vector2i(int(cell[0]), int(cell[1])), Vector2(pos[0], pos[1]))
+	return true
